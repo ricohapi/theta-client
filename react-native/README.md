@@ -48,11 +48,8 @@
 
 * Settings on iOS
   * YourProject/ios/Podfile
-	* Set `platform :ios` to '15.0' or later.
-	* Add pod of theta-client.
-	```
-	pod "THETAClient", :path => ENV["THETA_CLIENT"] + "/kotlin-multiplatform/build/cocoapods/publish/debug"
-	```
+	* Set `platform :ios` to '15.1' or later.
+	* THETAClient.xcframework is bundled in the package, so no additional setup for THETAClient is needed.
 
 * Building and execution
 

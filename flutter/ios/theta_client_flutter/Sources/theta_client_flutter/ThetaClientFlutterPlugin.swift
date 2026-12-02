@@ -37,7 +37,7 @@ enum ThetaClientError: Error {
     case invalidArgument(String)
 }
 
-public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStreamHandler {
+public class ThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStreamHandler {
     public func onListen(withArguments _: Any?, eventSink events: @escaping FlutterEventSink) -> FlutterError? {
         eventSink = events
         return nil
@@ -91,7 +91,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     public static func register(with registrar: FlutterPluginRegistrar) {
         let channel = FlutterMethodChannel(name: "theta_client_flutter", binaryMessenger: registrar.messenger())
-        let instance = SwiftThetaClientFlutterPlugin()
+        let instance = ThetaClientFlutterPlugin()
         registrar.addMethodCallDelegate(instance, channel: channel)
 
         let eventChannel = FlutterEventChannel(name: EVENT_NOTIFY, binaryMessenger: registrar.messenger())
@@ -348,7 +348,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func restoreSettings(result: @escaping FlutterResult) {
         if thetaRepository == nil {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -364,7 +364,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func getThetaModel(result: @escaping FlutterResult) {
         if thetaRepository == nil {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -373,7 +373,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func getThetaInfo(result: @escaping FlutterResult) {
         if thetaRepository == nil {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -393,7 +393,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func getThetaLicense(result: @escaping FlutterResult) {
         if thetaRepository == nil {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -405,7 +405,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
                 if let response {
                     result(response)
                 } else {
-                    let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNoResult, details: nil)
+                    let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNoResult, details: nil)
                     result(flutterError)
                 }
             }
@@ -414,7 +414,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func getThetaState(result: @escaping FlutterResult) {
         if thetaRepository == nil {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -431,20 +431,20 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func getLivePreview(result: @escaping FlutterResult) {
         if previewing {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageLivePreviewRunning, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageLivePreviewRunning, details: nil)
             result(flutterError)
             return
         }
 
         if thetaRepository == nil {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
 
         class FrameHandler: KotlinSuspendFunction1 {
-            weak var plugin: SwiftThetaClientFlutterPlugin?
-            init(plugin: SwiftThetaClientFlutterPlugin) {
+            weak var plugin: ThetaClientFlutterPlugin?
+            init(plugin: ThetaClientFlutterPlugin) {
                 self.plugin = plugin
             }
 
@@ -479,7 +479,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func listFiles(call: FlutterMethodCall, result: @escaping FlutterResult) {
         guard let thetaRepository else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -490,7 +490,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
               let startPosition: Int32 = arguments["startPosition"] as? Int32,
               let entryCount: Int32 = arguments["entryCount"] as? Int32
         else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNoArgument, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNoArgument, details: nil)
             result(flutterError)
             return
         }
@@ -515,7 +515,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func deleteFiles(call: FlutterMethodCall, result: @escaping FlutterResult) {
         if thetaRepository == nil {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -532,7 +532,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func deleteAllFiles(result: @escaping FlutterResult) {
         if thetaRepository == nil {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -548,7 +548,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func deleteAllImageFiles(result: @escaping FlutterResult) {
         if thetaRepository == nil {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -564,7 +564,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func deleteAllVideoFiles(result: @escaping FlutterResult) {
         if thetaRepository == nil {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -580,7 +580,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func getPhotoCaptureBuilder(result: @escaping FlutterResult) {
         if thetaRepository == nil {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -590,7 +590,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func buildPhotoCapture(call: FlutterMethodCall, result: @escaping FlutterResult) {
         if thetaRepository == nil || photoCaptureBuilder == nil {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -610,15 +610,15 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func takePicture(result: @escaping FlutterResult) {
         if thetaRepository == nil || photoCapture == nil {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
 
         class Callback: PhotoCaptureTakePictureCallback {
             let callback: (_ url: String?, _ error: Error?) -> Void
-            weak var plugin: SwiftThetaClientFlutterPlugin?
-            init(_ callback: @escaping (_ url: String?, _ error: Error?) -> Void, plugin: SwiftThetaClientFlutterPlugin) {
+            weak var plugin: ThetaClientFlutterPlugin?
+            init(_ callback: @escaping (_ url: String?, _ error: Error?) -> Void, plugin: ThetaClientFlutterPlugin) {
                 self.callback = callback
                 self.plugin = plugin
             }
@@ -649,7 +649,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func getTimeShiftCaptureBuilder(result: @escaping FlutterResult) {
         guard let thetaRepository else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -659,7 +659,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func buildTimeShiftCapture(call: FlutterMethodCall, result: @escaping FlutterResult) {
         guard let _ = thetaRepository, let builder = timeShiftCaptureBuilder else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -679,14 +679,14 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func startTimeShiftCapture(result: @escaping FlutterResult) {
         guard let _ = thetaRepository, let capture = timeShiftCapture else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
         class Callback: TimeShiftCaptureStartCaptureCallback {
             let callback: (_ url: String?, _ error: Error?) -> Void
-            weak var plugin: SwiftThetaClientFlutterPlugin?
-            init(_ callback: @escaping (_ url: String?, _ error: Error?) -> Void, plugin: SwiftThetaClientFlutterPlugin) {
+            weak var plugin: ThetaClientFlutterPlugin?
+            init(_ callback: @escaping (_ url: String?, _ error: Error?) -> Void, plugin: ThetaClientFlutterPlugin) {
                 self.callback = callback
                 self.plugin = plugin
             }
@@ -728,7 +728,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func stopTimeShiftCapture(result: @escaping FlutterResult) {
         guard let _ = thetaRepository, let capturing = timeShiftCapturing else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -738,7 +738,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func getTimeShiftManualCaptureBuilder(result: @escaping FlutterResult) {
         guard let thetaRepository else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -748,7 +748,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func buildTimeShiftManualCapture(call: FlutterMethodCall, result: @escaping FlutterResult) {
         guard let _ = thetaRepository, let builder = timeShiftManualCaptureBuilder else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -770,14 +770,14 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func startTimeShiftManualCapture(result: @escaping FlutterResult) {
         guard let _ = thetaRepository, let capture = timeShiftManualCapture else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
         class Callback: TimeShiftManualCaptureStartCaptureCallback {
             let callback: (_ url: String?, _ error: Error?) -> Void
-            weak var plugin: SwiftThetaClientFlutterPlugin?
-            init(_ callback: @escaping (_ url: String?, _ error: Error?) -> Void, plugin: SwiftThetaClientFlutterPlugin) {
+            weak var plugin: ThetaClientFlutterPlugin?
+            init(_ callback: @escaping (_ url: String?, _ error: Error?) -> Void, plugin: ThetaClientFlutterPlugin) {
                 self.callback = callback
                 self.plugin = plugin
             }
@@ -821,7 +821,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func startTimeShiftManualSecondCapture(result: @escaping FlutterResult) {
         guard let _ = thetaRepository, let capturing = timeShiftManualCapturing else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -831,7 +831,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func stopTimeShiftManualCapture(result: @escaping FlutterResult) {
         guard let _ = thetaRepository, let capturing = timeShiftManualCapturing else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -841,7 +841,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func getVideoCaptureBuilder(result: @escaping FlutterResult) {
         if thetaRepository == nil {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -851,7 +851,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func buildVideoCapture(call: FlutterMethodCall, result: @escaping FlutterResult) {
         if thetaRepository == nil || videoCaptureBuilder == nil {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -871,15 +871,15 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func startVideoCapture(result: @escaping FlutterResult) {
         if thetaRepository == nil || videoCapture == nil {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
 
         class Callback: VideoCaptureStartCaptureCallback {
             let callback: (_ url: String?, _ error: Error?) -> Void
-            weak var plugin: SwiftThetaClientFlutterPlugin?
-            init(_ callback: @escaping (_ url: String?, _ error: Error?) -> Void, plugin: SwiftThetaClientFlutterPlugin) {
+            weak var plugin: ThetaClientFlutterPlugin?
+            init(_ callback: @escaping (_ url: String?, _ error: Error?) -> Void, plugin: ThetaClientFlutterPlugin) {
                 self.callback = callback
                 self.plugin = plugin
             }
@@ -920,7 +920,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func stopVideoCapture(result: @escaping FlutterResult) {
         if thetaRepository == nil || videoCapturing == nil {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -930,7 +930,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func getLimitlessIntervalCaptureBuilder(result: @escaping FlutterResult) {
         guard let thetaRepository else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -940,7 +940,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func buildLimitlessIntervalCapture(call: FlutterMethodCall, result: @escaping FlutterResult) {
         guard let thetaRepository, let limitlessIntervalCaptureBuilder else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -961,15 +961,15 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func startLimitlessIntervalCapture(result: @escaping FlutterResult) {
         guard let thetaRepository, let limitlessIntervalCapture else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
 
         class Callback: LimitlessIntervalCaptureStartCaptureCallback {
             let callback: (_ urls: [String]?, _ error: Error?) -> Void
-            weak var plugin: SwiftThetaClientFlutterPlugin?
-            init(_ callback: @escaping (_ urls: [String]?, _ error: Error?) -> Void, plugin: SwiftThetaClientFlutterPlugin) {
+            weak var plugin: ThetaClientFlutterPlugin?
+            init(_ callback: @escaping (_ urls: [String]?, _ error: Error?) -> Void, plugin: ThetaClientFlutterPlugin) {
                 self.callback = callback
                 self.plugin = plugin
             }
@@ -1006,7 +1006,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func stopLimitlessIntervalCapture(result: @escaping FlutterResult) {
         guard let thetaRepository, let limitlessIntervalCapturing else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -1016,7 +1016,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func getShotCountSpecifiedIntervalCaptureBuilder(call: FlutterMethodCall, result: @escaping FlutterResult) {
         guard let thetaRepository else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -1028,7 +1028,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func buildShotCountSpecifiedIntervalCapture(call: FlutterMethodCall, result: @escaping FlutterResult) {
         guard let _ = thetaRepository, let builder = shotCountSpecifiedIntervalCaptureBuilder else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -1049,14 +1049,14 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func startShotCountSpecifiedIntervalCapture(result: @escaping FlutterResult) {
         guard let _ = thetaRepository, let capture = shotCountSpecifiedIntervalCapture else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
         class Callback: ShotCountSpecifiedIntervalCaptureStartCaptureCallback {
             let callback: (_ urls: [String]?, _ error: Error?) -> Void
-            weak var plugin: SwiftThetaClientFlutterPlugin?
-            init(_ callback: @escaping (_ urls: [String]?, _ error: Error?) -> Void, plugin: SwiftThetaClientFlutterPlugin) {
+            weak var plugin: ThetaClientFlutterPlugin?
+            init(_ callback: @escaping (_ urls: [String]?, _ error: Error?) -> Void, plugin: ThetaClientFlutterPlugin) {
                 self.callback = callback
                 self.plugin = plugin
             }
@@ -1098,7 +1098,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func stopShotCountSpecifiedIntervalCapture(result: @escaping FlutterResult) {
         guard let _ = thetaRepository, let capturing = shotCountSpecifiedIntervalCapturing else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -1108,7 +1108,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func getCompositeIntervalCaptureBuilder(call: FlutterMethodCall, result: @escaping FlutterResult) {
         guard let thetaRepository else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -1120,7 +1120,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func buildCompositeIntervalCapture(call: FlutterMethodCall, result: @escaping FlutterResult) {
         guard let _ = thetaRepository, let builder = compositeIntervalCaptureBuilder else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -1141,14 +1141,14 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func startCompositeIntervalCapture(result: @escaping FlutterResult) {
         guard let _ = thetaRepository, let capture = compositeIntervalCapture else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
         class Callback: CompositeIntervalCaptureStartCaptureCallback {
             let callback: (_ urls: [String]?, _ error: Error?) -> Void
-            weak var plugin: SwiftThetaClientFlutterPlugin?
-            init(_ callback: @escaping (_ urls: [String]?, _ error: Error?) -> Void, plugin: SwiftThetaClientFlutterPlugin) {
+            weak var plugin: ThetaClientFlutterPlugin?
+            init(_ callback: @escaping (_ urls: [String]?, _ error: Error?) -> Void, plugin: ThetaClientFlutterPlugin) {
                 self.callback = callback
                 self.plugin = plugin
             }
@@ -1190,7 +1190,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func stopCompositeIntervalCapture(result: @escaping FlutterResult) {
         guard let _ = thetaRepository, let capturing = compositeIntervalCapturing else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -1202,7 +1202,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func getBurstCaptureBuilder(call: FlutterMethodCall, result: @escaping FlutterResult) {
         guard let thetaRepository else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -1221,7 +1221,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
             let burstOrder = arguments["burstOrder"] as? String,
             let burstOrderVal = getEnumValue(values: ThetaRepository.BurstOrderEnum.values(), name: burstOrder)
         else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNoArgument, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNoArgument, details: nil)
             result(flutterError)
             return
         }
@@ -1237,7 +1237,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func buildBurstCapture(call: FlutterMethodCall, result: @escaping FlutterResult) {
         guard let _ = thetaRepository, let builder = burstCaptureBuilder else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -1258,14 +1258,14 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func startBurstCapture(result: @escaping FlutterResult) {
         guard let _ = thetaRepository, let capture = burstCapture else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
         class Callback: BurstCaptureStartCaptureCallback {
             let callback: (_ urls: [String]?, _ error: Error?) -> Void
-            weak var plugin: SwiftThetaClientFlutterPlugin?
-            init(_ callback: @escaping (_ urls: [String]?, _ error: Error?) -> Void, plugin: SwiftThetaClientFlutterPlugin) {
+            weak var plugin: ThetaClientFlutterPlugin?
+            init(_ callback: @escaping (_ urls: [String]?, _ error: Error?) -> Void, plugin: ThetaClientFlutterPlugin) {
                 self.callback = callback
                 self.plugin = plugin
             }
@@ -1307,7 +1307,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func stopBurstCapture(result: @escaping FlutterResult) {
         guard let _ = thetaRepository, let capturing = burstCapturing else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -1319,7 +1319,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func getMultiBracketCaptureBuilder(call _: FlutterMethodCall, result: @escaping FlutterResult) {
         guard let thetaRepository else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -1329,7 +1329,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func buildMultiBracketCapture(call: FlutterMethodCall, result: @escaping FlutterResult) {
         guard let _ = thetaRepository, let builder = multiBracketCaptureBuilder else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -1356,14 +1356,14 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func startMultiBracketCapture(result: @escaping FlutterResult) {
         guard let _ = thetaRepository, let capture = multiBracketCapture else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
         class Callback: MultiBracketCaptureStartCaptureCallback {
             let callback: (_ urls: [String]?, _ error: Error?) -> Void
-            weak var plugin: SwiftThetaClientFlutterPlugin?
-            init(_ callback: @escaping (_ urls: [String]?, _ error: Error?) -> Void, plugin: SwiftThetaClientFlutterPlugin) {
+            weak var plugin: ThetaClientFlutterPlugin?
+            init(_ callback: @escaping (_ urls: [String]?, _ error: Error?) -> Void, plugin: ThetaClientFlutterPlugin) {
                 self.callback = callback
                 self.plugin = plugin
             }
@@ -1404,7 +1404,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func stopMultiBracketCapture(result: @escaping FlutterResult) {
         guard let _ = thetaRepository, let capturing = multiBracketCapturing else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -1416,7 +1416,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func getContinuousCaptureBuilder(result: @escaping FlutterResult) {
         guard let thetaRepository else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -1426,7 +1426,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func buildContinuousCapture(call: FlutterMethodCall, result: @escaping FlutterResult) {
         guard let _ = thetaRepository, let builder = continuousCaptureBuilder else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -1447,14 +1447,14 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func startContinuousCapture(result: @escaping FlutterResult) {
         guard let _ = thetaRepository, let capture = continuousCapture else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
         class Callback: ContinuousCaptureStartCaptureCallback {
             let callback: (_ urls: [String]?, _ error: Error?) -> Void
-            weak var plugin: SwiftThetaClientFlutterPlugin?
-            init(_ callback: @escaping (_ urls: [String]?, _ error: Error?) -> Void, plugin: SwiftThetaClientFlutterPlugin) {
+            weak var plugin: ThetaClientFlutterPlugin?
+            init(_ callback: @escaping (_ urls: [String]?, _ error: Error?) -> Void, plugin: ThetaClientFlutterPlugin) {
                 self.callback = callback
                 self.plugin = plugin
             }
@@ -1493,7 +1493,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func getOptions(call: FlutterMethodCall, result: @escaping FlutterResult) {
         if thetaRepository == nil {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -1511,7 +1511,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func setOptions(call: FlutterMethodCall, result: @escaping FlutterResult) {
         if thetaRepository == nil {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -1529,7 +1529,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func getMetadata(call: FlutterMethodCall, result: @escaping FlutterResult) {
         if thetaRepository == nil {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -1546,7 +1546,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func reboot(result: @escaping FlutterResult) {
         guard let thetaRepository else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -1562,7 +1562,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func reset(result: @escaping FlutterResult) {
         if thetaRepository == nil {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -1578,7 +1578,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func stopSelfTimer(result: @escaping FlutterResult) {
         if thetaRepository == nil {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -1594,7 +1594,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func convertVideoFormats(call: FlutterMethodCall, result: @escaping FlutterResult) {
         guard let thetaRepository else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -1620,7 +1620,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func cancelVideoConvert(result: @escaping FlutterResult) {
         if thetaRepository == nil {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -1636,7 +1636,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func finishWlan(result: @escaping FlutterResult) {
         if thetaRepository == nil {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -1652,7 +1652,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func listAccessPoints(result: @escaping FlutterResult) {
         guard let thetaRepository else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -1664,7 +1664,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
                 if let response {
                     result(convertResult(accessPointList: response))
                 } else {
-                    let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNoResult, details: nil)
+                    let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNoResult, details: nil)
                     result(flutterError)
                 }
             }
@@ -1673,14 +1673,14 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func setAccessPointDynamically(call: FlutterMethodCall, result: @escaping FlutterResult) {
         guard let thetaRepository else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
         guard
             let arguments = call.arguments as? [String: Any?]
         else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNoArgument, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNoArgument, details: nil)
             result(flutterError)
             return
         }
@@ -1711,14 +1711,14 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func setAccessPointStatically(call: FlutterMethodCall, result: @escaping FlutterResult) {
         guard let thetaRepository else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
         guard
             let arguments = call.arguments as? [String: Any?]
         else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNoArgument, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNoArgument, details: nil)
             result(flutterError)
             return
         }
@@ -1754,14 +1754,14 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func setAccessPointConnectionPriority(call: FlutterMethodCall, result: @escaping FlutterResult) {
         guard let thetaRepository else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
         guard
             let arguments = call.arguments as? [String: Any?]
         else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNoArgument, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNoArgument, details: nil)
             result(flutterError)
             return
         }
@@ -1796,12 +1796,12 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func deleteAccessPoint(call: FlutterMethodCall, result: @escaping FlutterResult) {
         guard let thetaRepository else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
         guard let ssid = call.arguments as? String else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNoArgument, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNoArgument, details: nil)
             result(flutterError)
             return
         }
@@ -1817,13 +1817,13 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func getMySetting(call: FlutterMethodCall, result: @escaping FlutterResult) {
         guard let thetaRepository else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
 
         guard let arguments = call.arguments as? [String: Any] else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNoArgument, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNoArgument, details: nil)
             result(flutterError)
             return
         }
@@ -1844,26 +1844,26 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
                     if let options {
                         result(convertResult(options: options))
                     } else {
-                        let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNoResult, details: nil)
+                        let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNoResult, details: nil)
                         result(flutterError)
                     }
                 }
             })
         } else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNoArgument, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNoArgument, details: nil)
             result(flutterError)
         }
     }
 
     func getMySettingFromOldModel(call: FlutterMethodCall, result: @escaping FlutterResult) {
         guard let thetaRepository else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
 
         guard let arguments = call.arguments as? [String: Any] else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNoArgument, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNoArgument, details: nil)
             result(flutterError)
             return
         }
@@ -1885,14 +1885,14 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
                 }
             })
         } else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNoArgument, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNoArgument, details: nil)
             result(flutterError)
         }
     }
 
     func setMySetting(call: FlutterMethodCall, result: @escaping FlutterResult) {
         guard let thetaRepository else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -1902,7 +1902,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
               let captureMode = getEnumValue(values: ThetaRepository.CaptureModeEnum.values(), name: captureModeName),
               let optionDic = arguments["options"] as? [String: Any]
         else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNoArgument, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNoArgument, details: nil)
             result(flutterError)
             return
         }
@@ -1920,7 +1920,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func deleteMySetting(call: FlutterMethodCall, result: @escaping FlutterResult) {
         guard let thetaRepository else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -1929,7 +1929,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
               let captureModeName = arguments["captureMode"] as? String,
               let captureMode = getEnumValue(values: ThetaRepository.CaptureModeEnum.values(), name: captureModeName) as? ThetaRepository.CaptureModeEnum
         else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNoArgument, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNoArgument, details: nil)
             result(flutterError)
             return
         }
@@ -1946,7 +1946,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func listPlugins(result: @escaping FlutterResult) {
         guard let thetaRepository else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -1959,7 +1959,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
                 if let response {
                     result(toPluginInfosResult(pluginInfoList: response))
                 } else {
-                    let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNoResult, details: nil)
+                    let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNoResult, details: nil)
                     result(flutterError)
                 }
             }
@@ -1968,13 +1968,13 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func setPlugin(call: FlutterMethodCall, result: @escaping FlutterResult) {
         guard let thetaRepository else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
 
         guard let arguments = call.arguments as? String else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNoArgument, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNoArgument, details: nil)
             result(flutterError)
             return
         }
@@ -1991,7 +1991,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func startPlugin(call: FlutterMethodCall, result: @escaping FlutterResult) {
         guard let thetaRepository else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -2009,7 +2009,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func stopPlugin(result: @escaping FlutterResult) {
         guard let thetaRepository else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -2026,13 +2026,13 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func getPluginLicense(call: FlutterMethodCall, result: @escaping FlutterResult) {
         guard let thetaRepository else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
 
         guard let arguments = call.arguments as? String else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNoArgument, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNoArgument, details: nil)
             result(flutterError)
             return
         }
@@ -2045,7 +2045,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
                 if let response {
                     result(response)
                 } else {
-                    let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNoResult, details: nil)
+                    let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNoResult, details: nil)
                     result(flutterError)
                 }
             }
@@ -2054,7 +2054,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func getPluginOrders(result: @escaping FlutterResult) {
         guard let thetaRepository else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
@@ -2067,7 +2067,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
                 if let response {
                     result(response)
                 } else {
-                    let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNoResult, details: nil)
+                    let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNoResult, details: nil)
                     result(flutterError)
                 }
             }
@@ -2076,13 +2076,13 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func setPluginOrders(call: FlutterMethodCall, result: @escaping FlutterResult) {
         guard let thetaRepository else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
 
         guard let arguments = call.arguments as? [String] else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNoArgument, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNoArgument, details: nil)
             result(flutterError)
             return
         }
@@ -2099,13 +2099,13 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
 
     func setBluetoothDevice(call: FlutterMethodCall, result: @escaping FlutterResult) {
         guard let thetaRepository else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNotInit, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNotInit, details: nil)
             result(flutterError)
             return
         }
 
         guard let arguments = call.arguments as? String else {
-            let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNoArgument, details: nil)
+            let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNoArgument, details: nil)
             result(flutterError)
             return
         }
@@ -2118,7 +2118,7 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
                 if let response {
                     result(response)
                 } else {
-                    let flutterError = FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: SwiftThetaClientFlutterPlugin.messageNoResult, details: nil)
+                    let flutterError = FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: ThetaClientFlutterPlugin.messageNoResult, details: nil)
                     result(flutterError)
                 }
             }
@@ -2128,18 +2128,18 @@ public class SwiftThetaClientFlutterPlugin: NSObject, FlutterPlugin, FlutterStre
     func toFlutterError(_ error: Error) -> FlutterError {
         let nsError = error as NSError
         guard let webApiException = nsError.userInfo["KotlinException"] as? ThetaRepository.ThetaWebApiException else {
-            return FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: error.localizedDescription, details: nil)
+            return FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: error.localizedDescription, details: nil)
         }
 
         var userInfo = [String: Any]()
         if let statusCode = webApiException.statusCode as? Int {
-            userInfo[SwiftThetaClientFlutterPlugin.errorStatusCode] = statusCode
+            userInfo[ThetaClientFlutterPlugin.errorStatusCode] = statusCode
         }
         if let apiErrorCode = webApiException.errorCode {
-            userInfo[SwiftThetaClientFlutterPlugin.errorErrorCode] = apiErrorCode
+            userInfo[ThetaClientFlutterPlugin.errorErrorCode] = apiErrorCode
         }
 
-        print("ThetaWebApiException statusCode=\(userInfo[SwiftThetaClientFlutterPlugin.errorStatusCode] ?? -1) errorCode=\(userInfo[SwiftThetaClientFlutterPlugin.errorErrorCode] ?? "-") message=\(error.localizedDescription)")
-        return FlutterError(code: SwiftThetaClientFlutterPlugin.errorCode, message: error.localizedDescription, details: userInfo)
+        print("ThetaWebApiException statusCode=\(userInfo[ThetaClientFlutterPlugin.errorStatusCode] ?? -1) errorCode=\(userInfo[ThetaClientFlutterPlugin.errorErrorCode] ?? "-") message=\(error.localizedDescription)")
+        return FlutterError(code: ThetaClientFlutterPlugin.errorCode, message: error.localizedDescription, details: userInfo)
     }
 }

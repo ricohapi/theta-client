@@ -13,3 +13,4 @@ local.properties
 /demos/demo-flutter/.pub-cache-local/*
 .build/
 .kotlin/
+.swiftpm/

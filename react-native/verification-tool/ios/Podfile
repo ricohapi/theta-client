@@ -37,6 +37,14 @@ target 'ThetaClientVerificationTool' do
     # Fix RNSVG New Architecture build: allow non-modular includes in framework module
     # (avoids -Werror=non-modular-include-in-framework-module when building RNSVGTSpanManager.mm etc.)
     installer.pods_project.targets.each do |target|
+      # Raise deployment target of pods below the app's minimum (e.g. RNSVG-RNSVGFilters is 12.4),
+      # since recent Xcode supports iOS 15.0 or later only
+      target.build_configurations.each do |config|
+        if config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'].to_f < 15.1
+          config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.1'
+        end
+      end
+
       if target.name == 'RNSVG'
         target.build_configurations.each do |config|
           config.build_settings['CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES'] = 'YES'

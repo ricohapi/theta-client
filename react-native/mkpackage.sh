@@ -19,7 +19,7 @@ tar -cf - \
     ios \
     src \
     lib \
-    frameworks \
+    frameworks/THETAClient.xcframework \
     package.json \
     theta-client-react-native.podspec |
      (cd package; tar -zxf -)

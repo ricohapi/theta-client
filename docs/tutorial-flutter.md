@@ -40,6 +40,13 @@ Set the minimum SDK version to 26 or higher
 
 Set iOS Deployment Target to 15 or higher
 
+THETA Client Flutter plugin requires Flutter 3.44.0 or later, and supports only Swift Package Manager on iOS (CocoaPods is not supported).
+Swift Package Manager is enabled by default in Flutter 3.44.0 or later. If it is disabled, enable it.
+
+```Terminal
+flutter config --enable-swift-package-manager
+```
+
 ## Advance preparation
 
 Connect the wireless LAN between THETA and the smartphone that runs on the application using this SDK.

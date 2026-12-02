@@ -15,7 +15,15 @@ Pod::Spec.new do |s|
 
   s.source_files = "ios/**/*.{h,m,mm,swift,cpp}"
 
-  s.dependency "THETAClient", "1.16.0"
+  # THETAClient.xcframework is the released file referred by Package.swift (Swift Package Manager).
+  # It is bundled in the npm package and embedded into the app by CocoaPods,
+  # so that apps need no additional setup for THETAClient.
+  # In this repository, run `yarn download-thetaclient` to get it.
+  theta_client_framework = "frameworks/THETAClient.xcframework"
+  unless File.exist?(File.join(__dir__, theta_client_framework))
+    raise "#{theta_client_framework} is not found. Run `yarn download-thetaclient` in react-native."
+  end
+  s.vendored_frameworks = theta_client_framework
 
   install_modules_dependencies(s)
 end
