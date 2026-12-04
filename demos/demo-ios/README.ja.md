@@ -19,15 +19,7 @@ A simple sample iOS application using [theta-client](https://github.com/ricohapi
 ## 留意点
 
 * bundle id、signature情報はご自身のものに変更ください。
-* xcodeでのビルド前にpod installを実行しておくこと。
-  Podfileは以下のようにtheta-clientを設定している
-  ```
-  platform :ios, '15.0'
-  target 'SdkSample' do
-    # Comment the next line if you don't want to use dynamic frameworks
-    use_frameworks!
-
-    # Pods for SdkSample
-    pod 'THETAClient'
-  end
-  ```
+* theta-clientはSwift Package Managerで参照している（以前はCocoaPodsを使用していた）。
+  Xcodeで`SdkSample.xcodeproj`を開くと、パッケージが自動で解決される。
+  * パッケージ: `https://github.com/ricohapi/theta-client`（1.17.0以上）
+  * 解決されない場合は、Xcodeの`File` → `Packages` → `Resolve Package Versions`を実行すること。

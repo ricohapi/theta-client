@@ -1,0 +1,198 @@
+# Build THETAClient.xcframework.zip and publish a release with it.
+#
+# Swift Package Manager reads Package.swift at the release tag, so the url and checksum of the zip
+# must be committed before the tag is created. This workflow does everything in order:
+#   1. builds THETAClient.xcframework and zips it
+#   2. updates the url and checksum in Package.swift with the zip, and pushes the commit
+#   3. creates the tag on that commit and the release with the zip attached
+#   4. verifies the released zip with the checksum in Package.swift
+#
+# If this workflow fails:
+#   - Before the release is created: run this workflow again. Package.swift is updated again with a new zip.
+#   - After the release or tag is created: they are deleted automatically, so run this workflow again.
+#     If they remain (e.g. the deletion failed), delete them before running again:
+#       gh release delete <version> --cleanup-tag
+#       git push origin --delete refs/tags/<version>   (if only the tag remains)
+#
+# Before running:
+#   - Update the versions (e.g. thetaClientVersion in kotlin-multiplatform/build.gradle.kts) and merge them into the branch.
+#   - Select the branch to release in "Use workflow from" when running this workflow.
+#     The zip is built from, Package.swift is committed to and the tag is created on that branch.
+#
+# Secrets:
+#   - RELEASE_TOKEN (recommended): token with contents write permission.
+#     Without it, GITHUB_TOKEN is used, but release.yaml is not triggered by the created release
+#     and pushing to a protected branch may fail.
+name: theta-client publish release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release (tag name, e.g. 1.17.0, or 1.17.0-test for a pre-release)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-release
+  cancel-in-progress: false
+
+env:
+  VERSION: ${{ inputs.version }}
+  BRANCH: ${{ github.ref_name }}
+  ZIP_NAME: THETAClient.xcframework.zip
+  PUBLISH_DIR: kotlin-multiplatform/build/cocoapods/publish/release
+
+jobs:
+  publish:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}
+          token: ${{ secrets.RELEASE_TOKEN || github.token }}
+
+      - name: Check version and release
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
+        run: |
+          if [ "$GITHUB_REF_TYPE" != "branch" ]; then
+            echo "::error::Select a branch, not a tag, in \"Use workflow from\""
+            exit 1
+          fi
+          echo "Release $VERSION from branch $BRANCH"
+
+          # X.Y.Z, or X.Y.Z-<pre-release> (e.g. 1.17.0-test) for a test release.
+          # Swift Package Manager accepts only semantic versions as tags.
+          if ! echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'; then
+            echo "::error::Invalid version: $VERSION (use X.Y.Z or X.Y.Z-<pre-release>, e.g. 1.17.0-test)"
+            exit 1
+          fi
+          if [ "${VERSION%%-*}" != "$VERSION" ]; then
+            echo "PRERELEASE=true" >> "$GITHUB_ENV"
+            echo "Pre-release: $VERSION"
+          fi
+
+          if git ls-remote --exit-code --tags origin "refs/tags/$VERSION" > /dev/null; then
+            echo "::error::Tag $VERSION already exists"
+            exit 1
+          fi
+
+          if gh release view "$VERSION" > /dev/null 2>&1; then
+            echo "::error::Release $VERSION already exists"
+            exit 1
+          fi
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          java-version: "17"
+          distribution: "temurin"
+
+      - name: Build THETAClient.xcframework
+        uses: gradle/gradle-build-action@67421db6bd0bf253fb4bd25b31ebb98943c375e1
+        with:
+          arguments: clean podPublishXCFramework
+
+      - name: Zip THETAClient.xcframework
+        run: |
+          cd "$PUBLISH_DIR"
+          rm -f "$ZIP_NAME"
+          zip -ry "$ZIP_NAME" THETAClient.xcframework
+          # The zip must contain THETAClient.xcframework at its root
+          unzip -l "$ZIP_NAME" | grep -q ' THETAClient.xcframework/Info.plist$' || {
+            echo "::error::THETAClient.xcframework/Info.plist is not found at the root of $ZIP_NAME"
+            exit 1
+          }
+
+      - name: Update Package.swift
+        run: |
+          CHECKSUM=$(swift package compute-checksum "$PUBLISH_DIR/$ZIP_NAME")
+          sed -i '' "s#releases/download/[^/]*/$ZIP_NAME#releases/download/$VERSION/$ZIP_NAME#" Package.swift
+          sed -i '' "s/checksum: \"[^\"]*\"/checksum: \"$CHECKSUM\"/" Package.swift
+
+          grep -q "releases/download/$VERSION/$ZIP_NAME" Package.swift
+          grep -q "checksum: \"$CHECKSUM\"" Package.swift
+          echo "checksum: $CHECKSUM"
+          git diff Package.swift
+
+      - name: Commit and push Package.swift
+        run: |
+          if git diff --quiet Package.swift; then
+            echo "Package.swift is already up to date"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update Package.swift for $VERSION" -- Package.swift
+            git push origin "HEAD:$BRANCH"
+          fi
+          echo "TARGET_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Create release with the zip
+        id: release
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
+        run: |
+          # The tag is created on TARGET_SHA, which has the updated Package.swift.
+          # The title is the version because release.yaml uses the release name as the document version.
+          # A pre-release does not trigger release.yaml (types: [released]).
+          PRERELEASE_OPT=()
+          if [ "$PRERELEASE" = "true" ]; then
+            PRERELEASE_OPT=(--prerelease)
+          fi
+          gh release create "$VERSION" "$PUBLISH_DIR/$ZIP_NAME" \
+            --target "$TARGET_SHA" \
+            --title "$VERSION" \
+            --notes "" \
+            "${PRERELEASE_OPT[@]}"
+          gh release view "$VERSION" --json tagName,targetCommitish,url
+
+      - name: Verify released zip
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
+        run: |
+          URL=$(sed -n 's/.*url: "\(https:[^"]*\)".*/\1/p' Package.swift)
+          CHECKSUM=$(sed -n 's/.*checksum: "\([0-9a-f]\{64\}\)".*/\1/p' Package.swift)
+          mkdir -p "$RUNNER_TEMP/verify"
+
+          if [[ "$URL" == "https://github.com/$GITHUB_REPOSITORY/releases/download/"* ]]; then
+            # Download from the url in Package.swift, as Swift Package Manager does
+            curl -fsSL -o "$RUNNER_TEMP/verify/$ZIP_NAME" "$URL"
+          else
+            # e.g. a test run in another repository than the one in Package.swift
+            echo "::warning::Package.swift refers to another repository ($URL). The zip is verified from the release of $GITHUB_REPOSITORY."
+            gh release download "$VERSION" --pattern "$ZIP_NAME" --dir "$RUNNER_TEMP/verify"
+          fi
+
+          ACTUAL=$(shasum -a 256 "$RUNNER_TEMP/verify/$ZIP_NAME" | cut -d ' ' -f 1)
+          if [ "$ACTUAL" != "$CHECKSUM" ]; then
+            echo "::error::Checksum of the released zip is $ACTUAL, but Package.swift has $CHECKSUM"
+            exit 1
+          fi
+          echo "verified: $ACTUAL"
+
+      - name: Delete the release and tag on failure
+        # Deletes only the release and tag created by this run, so that this workflow can be run again.
+        # They did not exist before (checked in "Check version and release"),
+        # and they are created only in "Create release with the zip".
+        # The commit of Package.swift remains, and it is updated again by the next run.
+        if: failure() && (steps.release.outcome == 'success' || steps.release.outcome == 'failure')
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
+        run: |
+          # The release may be a draft if uploading the zip failed
+          if gh release view "$VERSION" > /dev/null 2>&1; then
+            gh release delete "$VERSION" --cleanup-tag --yes
+            echo "Release $VERSION was deleted"
+          fi
+
+          if git ls-remote --exit-code --tags origin "refs/tags/$VERSION" > /dev/null; then
+            git push origin --delete "refs/tags/$VERSION"
+            echo "Tag $VERSION was deleted"
+          fi
+
+          echo "::error::Publishing $VERSION failed, and the release and tag created by this run were deleted. Fix the cause and run this workflow again."

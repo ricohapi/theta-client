@@ -8,6 +8,16 @@
 - RICOH THETA S (ファームウェア v1.62 以降のみ)
 - RICOH THETA SC
 
+## プロジェクトの設定
+
+THETA Client は Swift Package Manager で提供しています。
+
+1. Xcode で `File` → `Add Package Dependencies...` を選択します。
+1. `https://github.com/ricohapi/theta-client` を入力し、パッケージを追加します。
+1. アプリケーションのターゲットに `THETAClient` ライブラリを追加します。
+
+iOS Deployment Target を 15 以上に設定してください。
+
 ## 事前準備
 
 本 SDK を使用したアプリケーションが動作するスマートフォンと THETA を無線 LAN 接続しておきます。

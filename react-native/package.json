@@ -1,6 +1,6 @@
 {
   "name": "theta-client-react-native",
-  "version": "1.16.0",
+  "version": "1.17.0",
   "description": "This library provides a way to control RICOH THETA using.",
   "main": "lib/commonjs/index",
   "module": "lib/module/index",
@@ -13,6 +13,7 @@
     "android",
     "ios",
     "cpp",
+    "frameworks/THETAClient.xcframework",
     "*.podspec",
     "!lib/typescript/verification-tool",
     "!ios/build",
@@ -30,10 +31,11 @@
     "test": "jest",
     "typecheck": "tsc --noEmit",
     "lint": "eslint \"**/*.{js,ts,tsx}\"",
-    "prepack": "bob build",
+    "prepack": "bob build && bash scripts/download-thetaclient.sh",
+    "download-thetaclient": "bash scripts/download-thetaclient.sh",
     "release": "release-it",
     "verification-tool": "yarn --cwd verification-tool",
-    "bootstrap": "yarn verification-tool && yarn install && yarn verification-tool pods",
+    "bootstrap": "yarn verification-tool && yarn install && yarn download-thetaclient && yarn verification-tool pods",
     "clean": "del-cli android/build verification-tool/android/build verification-tool/android/app/build verification-tool/ios/build"
   },
   "keywords": [

@@ -48,6 +48,13 @@ dependencies:
 
 iOS Deployment Target を 15 以上に設定
 
+THETA Client Flutter プラグインは Flutter 3.44.0 以上が必要で、iOS では Swift Package Manager のみ対応しています（CocoaPods は非対応）。
+Flutter 3.44.0 以上では Swift Package Manager は既定で有効です。無効にしている場合は、有効にしてください。
+
+```Terminal
+flutter config --enable-swift-package-manager
+```
+
 ## 事前準備
 
 本 SDK を使用したアプリケーションが動作するスマートフォンと THETA を無線 LAN 接続しておきます。
