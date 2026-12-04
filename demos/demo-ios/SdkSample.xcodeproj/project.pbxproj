@@ -16,7 +16,7 @@
 		9607FDFB291E261E0083FDFA /* ThetaSdk.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9607FDF5291E261E0083FDFA /* ThetaSdk.swift */; };
 		9607FDFC291E261E0083FDFA /* TakePhotoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9607FDF6291E261E0083FDFA /* TakePhotoView.swift */; };
 		9607FDFD291E261E0083FDFA /* UIColorHex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9607FDF7291E261E0083FDFA /* UIColorHex.swift */; };
-		96B4C9F930A692A400A99B0D /* THETAClient in Frameworks */ = {isa = PBXBuildFile; productRef = 96B4C9F830A692A400A99B0D /* THETAClient */; };
+		9AAC67C430C001F9000280E6 /* THETAClient in Frameworks */ = {isa = PBXBuildFile; productRef = 9AAC67C330C001F9000280E6 /* THETAClient */; };
 		C916D5232967A54A00F62C4B /* Viewer360.swift in Sources */ = {isa = PBXBuildFile; fileRef = C916D5222967A54A00F62C4B /* Viewer360.swift */; };
 		C9496E812966A9F3008A80B2 /* index.js in Resources */ = {isa = PBXBuildFile; fileRef = C9496E7D2966A9F3008A80B2 /* index.js */; };
 		C9496E822966A9F3008A80B2 /* bundle.js in Resources */ = {isa = PBXBuildFile; fileRef = C9496E7E2966A9F3008A80B2 /* bundle.js */; };
@@ -50,7 +50,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				96B4C9F930A692A400A99B0D /* THETAClient in Frameworks */,
+				9AAC67C430C001F9000280E6 /* THETAClient in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -137,7 +137,7 @@
 			);
 			name = SdkSample;
 			packageProductDependencies = (
-				96B4C9F830A692A400A99B0D /* THETAClient */,
+				9AAC67C330C001F9000280E6 /* THETAClient */,
 			);
 			productName = SdkSample;
 			productReference = 9607FDE1291E24FC0083FDFA /* SdkSample.app */;
@@ -168,7 +168,7 @@
 			);
 			mainGroup = 9607FDD8291E24FC0083FDFA;
 			packageReferences = (
-				96B4C9F730A692A400A99B0D /* XCRemoteSwiftPackageReference "theta-client" */,
+				9AAC67C230C001F9000280E6 /* XCRemoteSwiftPackageReference "theta-client" */,
 			);
 			productRefGroup = 9607FDE2291E24FC0083FDFA /* Products */;
 			projectDirPath = "";
@@ -411,20 +411,20 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		96B4C9F730A692A400A99B0D /* XCRemoteSwiftPackageReference "theta-client" */ = {
+		9AAC67C230C001F9000280E6 /* XCRemoteSwiftPackageReference "theta-client" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/ricohapi/theta-client";
 			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.17.0;
+				kind = exactVersion;
+				version = 1.17.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		96B4C9F830A692A400A99B0D /* THETAClient */ = {
+		9AAC67C330C001F9000280E6 /* THETAClient */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 96B4C9F730A692A400A99B0D /* XCRemoteSwiftPackageReference "theta-client" */;
+			package = 9AAC67C230C001F9000280E6 /* XCRemoteSwiftPackageReference "theta-client" */;
 			productName = THETAClient;
 		};
 /* End XCSwiftPackageProductDependency section */

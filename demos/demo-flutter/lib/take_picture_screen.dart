@@ -22,6 +22,8 @@ class _TakePictureScreen extends State<TakePictureScreen>
   bool shooting = false;
   PhotoCaptureBuilder? builder;
   PhotoCapture? photoCapture;
+  // Completes when the live preview ends (after a frame is received with previewing = false)
+  Future<void>? livePreviewFuture;
 
   @override
   void initState() {
@@ -155,10 +157,15 @@ class _TakePictureScreen extends State<TakePictureScreen>
 
   void startLivePreview() {
     previewing = true;
-    _thetaClientFlutter.getLivePreview(frameHandler).then((value) {
+    livePreviewFuture =
+        _thetaClientFlutter.getLivePreview(frameHandler).then((value) {
       debugPrint('LivePreview end.');
     }).onError((error, stackTrace) {
       debugPrint('Error getLivePreview.$error');
+      if (!previewing || !mounted) {
+        // Stopped by this screen (e.g. taking a picture), so the error is not shown
+        return;
+      }
       MessageBox.show(context, 'Error getLivePreview', () {
         backScreen();
       });
@@ -175,7 +182,7 @@ class _TakePictureScreen extends State<TakePictureScreen>
     Navigator.pop(context);
   }
 
-  void takePicture() {
+  void takePicture() async {
     if (shooting) {
       debugPrint('already shooting');
       return;
@@ -184,8 +191,14 @@ class _TakePictureScreen extends State<TakePictureScreen>
       shooting = true;
     });
 
-    // Stops while shooting is in progress
+    // Stops while shooting is in progress.
+    // Waits until the live preview ends, otherwise the camera cuts it off and getLivePreview fails.
     stopLivePreview();
+    // Times out in case no frame is received (the live preview ends only when a frame is received)
+    await livePreviewFuture?.timeout(const Duration(seconds: 3), onTimeout: () {
+      debugPrint('LivePreview did not end in time.');
+    });
+    if (!mounted) return;
 
     photoCapture!.takePicture((fileUrl) {
       setState(() {

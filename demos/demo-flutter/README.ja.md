@@ -13,6 +13,12 @@ A simple sample Flutter application using [theta-client](https://github.com/rico
 * Take a photo with Theta.
 * Capture video with Theta.
 
+## 必要な環境
+
+* Flutter 3.44.0 以上
+* iOS: Swift Package Manager が必須です（CocoaPods は非対応）。
+  Flutter 3.44.0 以上では既定で有効になっています。
+
 ## ビルドと実行例
 Flutterのビルドと実行は以下の通りです。
 
