@@ -14,8 +14,8 @@ let package = Package(
         // (checksum: swift package compute-checksum THETAClient.xcframework.zip)
         .binaryTarget(
             name: "THETAClient",
-            url: "https://github.com/ricohapi/theta-client/releases/download/1.16.0-test.2/THETAClient.xcframework.zip",
-            checksum: "e1d818c96c5f2097b70ace539a53c9ea71642b54d151a0739afb920e8163ac80"
+            url: "https://github.com/ricohapi/theta-client/releases/download/1.17.0/THETAClient.xcframework.zip",
+            checksum: "e0009c729a879a2dcf9e523f76379360ec922c9356b145551cb8b98ecac45f42"
         ),
     ]
 )
