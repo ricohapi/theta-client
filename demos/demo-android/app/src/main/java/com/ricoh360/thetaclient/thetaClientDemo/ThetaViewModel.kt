@@ -6,10 +6,18 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ricoh360.thetaclient.ThetaRepository
 import com.ricoh360.thetaclient.capture.PhotoCapture
-import kotlinx.coroutines.*
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import kotlinx.io.asInputStream
 import timber.log.Timber
 
@@ -23,7 +31,7 @@ class ThetaViewModel(
     private val thetaUrl: String = "http://192.168.1.1:80/",
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
-    private var thetaRepository: ThetaRepository
+    private lateinit var thetaRepository: ThetaRepository
     private val _thetaInfoState = MutableStateFlow<ThetaRepository.ThetaInfo?>(null)
     val thetaInfoState: StateFlow<ThetaRepository.ThetaInfo?> = _thetaInfoState
     private val _thetaFilesState = MutableStateFlow<ThetaRepository.ThetaFiles?>(null)
@@ -33,32 +41,59 @@ class ThetaViewModel(
     val previewFlow: StateFlow<Bitmap?> = _previewFlow.asStateFlow()
     private var previewJob: Job? = null
 
+    // true: connected, false: failed to connect, null: connecting
+    private val _connectedState = MutableStateFlow<Boolean?>(null)
+    val connectedState: StateFlow<Boolean?> = _connectedState.asStateFlow()
+
     init {
         runBlocking {
-            withContext(ioDispatcher) {
-                // Theta configuration is optional.
-                val thetaConfig = ThetaRepository.Config()
-                thetaConfig.dateTime = "2023:01:01 12:34:56+09:00" // set current time
-                thetaConfig.language = ThetaRepository.LanguageEnum.JA
-                thetaConfig.shutterVolume = 40 // 0 to 100
-                thetaConfig.sleepDelay = ThetaRepository.SleepDelayEnum.SLEEP_DELAY_5M
-                thetaConfig.offDelay = ThetaRepository.OffDelayEnum.DISABLE
-
-                // Client mode authentication settings
-//                val clientMode = DigestAuth("THETAXX12345678", "12345678")
-//                thetaConfig.clientMode = clientMode
-
-                thetaRepository = ThetaRepository.newInstance(thetaUrl, thetaConfig)
-                // thetaRepository = ThetaRepository.newInstance(thetaUrl) // You can specify just a URL
-            }
+            connect()
         }
+    }
+
+    /**
+     * Connect to THETA, and get its information and files.
+     * The result is notified by connectedState.
+     */
+    suspend fun connect() {
+        _connectedState.value = null
+        val repository = withContext(ioDispatcher) {
+            // Theta configuration is optional.
+            val thetaConfig = ThetaRepository.Config()
+            thetaConfig.dateTime = "2023:01:01 12:34:56+09:00" // set current time
+            thetaConfig.language = ThetaRepository.LanguageEnum.JA
+            thetaConfig.shutterVolume = 40 // 0 to 100
+            thetaConfig.sleepDelay = ThetaRepository.SleepDelayEnum.SLEEP_DELAY_5M
+            thetaConfig.offDelay = ThetaRepository.OffDelayEnum.DISABLE
+
+            // Client mode authentication settings
+//            val clientMode = DigestAuth("THETAXX12345678", "12345678")
+//            thetaConfig.clientMode = clientMode
+
+            // e.g. fails if the smartphone is not connected to the Wi-Fi of THETA
+            runCatching { ThetaRepository.newInstance(thetaUrl, thetaConfig) }
+                .onFailure { Timber.e(it) }
+                .getOrNull()
+            // ThetaRepository.newInstance(thetaUrl) // You can specify just a URL
+        }
+        if (repository == null) {
+            _connectedState.value = false
+            return
+        }
+        thetaRepository = repository
+        _connectedState.value = true
 
         viewModelScope.launch(ioDispatcher) {
             _thetaInfoState.emit(thetaRepository.getThetaInfo())
         }
 
         viewModelScope.launch(ioDispatcher) {
-            _thetaFilesState.emit(thetaRepository.listFiles(fileType = ThetaRepository.FileTypeEnum.ALL, entryCount = 100))
+            _thetaFilesState.emit(
+                thetaRepository.listFiles(
+                    fileType = ThetaRepository.FileTypeEnum.ALL,
+                    entryCount = 100
+                )
+            )
         }
     }
 

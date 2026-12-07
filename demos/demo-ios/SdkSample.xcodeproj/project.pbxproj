@@ -416,7 +416,7 @@
 			repositoryURL = "https://github.com/ricohapi/theta-client";
 			requirement = {
 				kind = exactVersion;
-				version = 1.17.0;
+				version = 1.17.1;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

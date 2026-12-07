@@ -18,7 +18,7 @@ dependencies {
     dokkaPlugin("org.jetbrains.dokka:versioning-plugin:1.9.20")
 }
 
-val thetaClientVersion = "1.17.0"
+val thetaClientVersion = "1.17.1"
 group = "com.ricoh360.thetaclient"
 version = thetaClientVersion
 

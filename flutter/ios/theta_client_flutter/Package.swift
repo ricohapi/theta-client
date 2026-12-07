@@ -13,7 +13,7 @@ let package = Package(
     ],
     dependencies: [
         .package(name: "FlutterFramework", path: "../FlutterFramework"),
-        .package(url: "https://github.com/ricohapi/theta-client", exact: "1.17.0")
+        .package(url: "https://github.com/ricohapi/theta-client", exact: "1.17.1")
     ],
     targets: [
         .target(
