@@ -38,6 +38,15 @@ target 'DemoReactNative' do
           config.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++17'
         end
       end
+
+      # Some pods (e.g. the resource bundle target RNSVG-RNSVGFilters of react-native-svg) keep the
+      # deployment target of their podspec (12.4), which recent Xcode does not support (15.0 or later).
+      target.build_configurations.each do |config|
+        deployment_target = config.build_settings['IPHONEOS_DEPLOYMENT_TARGET']
+        if deployment_target && Gem::Version.new(deployment_target) < Gem::Version.new(min_ios_version_supported)
+          config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = min_ios_version_supported
+        end
+      end
     end
   end
 end
